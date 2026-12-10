@@ -125,7 +125,7 @@ endlocal & exit /b %EXIT_STATUS%
 
 set "SECTION=EXTRA_SRC_THIRD"
 
-set OPT_XTRA=%OPT_XTRA% -DSQLITE_ENABLE_PBLOB
+set "OPT_XTRA=%OPT_XTRA% -DSQLITE_ENABLE_PBLOB"
 
 set SOURCES=^
     "%CACHEDIR%\SQLitePackedBlob\src\pblob.c"
