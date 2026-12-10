@@ -227,6 +227,8 @@ cmd /d /c sqlite_msbuild_bare_icu_ext_extra.bat
 
 The [single project preset](sqlite_msbuild_bare_icu_ext_extra.bat) runs the [NMake build](sqlite_msbuild.bat) with `USE_ICU=1`, `USE_ZLIB=1`, `SQLITE_EXTRA=1`, `USE_EXTRAS=1`, and `SQLITE_ENABLE_PBLOB=1`. The stock `ext/misc` stage supplies the auto-extension dispatcher. PBLOB is the only project hook shipped here. It adds `pblob.c` and the header-only FP16 dependency. ICU and ZLIB belong to the wider preset.
 
+The [initializer patcher](tool/patch_sqlite_misc_autoext.tcl) generates `misc_ext_init.c` before project sources in the amalgamation. Its `SQLITE_AUTOEXT_LIST` macro includes `"pblob",` when `SQLITE_ENABLE_PBLOB` is defined. In a build that also bundles [InfoSchema](https://github.com/pchemguy/SQLiteInfoSchema#autoexts-optional), `information_schema.autoexts` lists `pblob`. The shell check below tests the actual functions.
+
 On a cache miss the harness downloads a SQLite source snapshot into `out\cache\sqlite.zip`. Later builds reuse both the archives and the extracted sources. When editing `pblob.c` again, move the previous `out\build` aside and repeat the copy and build commands. Use a fresh build base when changing architecture, SQLite snapshot, or ICU installation.
 
 ### 3. Verify the packaged shell
